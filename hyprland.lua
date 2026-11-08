@@ -23,7 +23,7 @@ hl.config(
             extend_border_grab_area = 20,
             hover_icon_on_border = true,
             -- Use master layout instead of dwindle
-            -- layout = master, -- I don't like this
+            layout = 'master',  -- Auto tile within screen
             -- No gaps between windows
             gaps_in = 5,
             gaps_out = 10,
@@ -169,6 +169,20 @@ hl.unbind("SUPER + UP")
 hl.unbind("SUPER + DOWN")
 hl.unbind("SUPER + CTRL + Z")
 hl.unbind("SUPER + CTRL + ALT + Z")
+hl.unbind("SUPER + CTRL + Q") -- calculator
+hl.unbind("XF86Calculator") -- calculator
+hl.unbind("SUPER + SHIFT + CTRL + SPACE") -- theme
+hl.unbind("SUPER + CTRL + SPACE") -- bg
+hl.unbind("SUPER + S") -- scratchpad
+hl.unbind("SUPER + ALT + SPACE") -- Apps menu
+
+-- Potential unbinds
+-- o.bind("SUPER + ESCAPE", "System menu", "omarchy-menu toggle system")
+-- o.bind("SUPER + CTRL + E", "Emojis", "omarchy-shell shell toggle omarchy.emojis")
+-- o.bind("SUPER + CTRL + C", "Capture menu", "omarchy-menu toggle capture")
+-- o.bind("SUPER + CTRL + O", "Toggle menu", "omarchy-menu toggle toggle")
+
+-- q is free btw
 
 -- hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("omarchy-launch-terminal"), {description = "Terminal"})
 -- hl.bind("SUPER + W", hl.dsp.window.close(), {descriptin = "Close window"})
@@ -191,15 +205,18 @@ hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd("opera --private"), {description = 
 hl.bind("SUPER + R", hl.dsp.exec_cmd("obs"), {descrption = "OBS"})
 hl.bind("SUPER + A", hl.dsp.exec_cmd("omarchy-launch-webapp \"https://chatgpt.com\""), {description = "ChatGPT"})
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("omarchy-launch-webapp \"https://grok.com\""), {description = "Grok"})
-o.bind("SUPER + Y", "YouTube", { webapp = "https://youtube.com/" })
-o.bind("SUPER + U", "Toggle window floating/tiling", hl.dsp.window.float({ action = "toggle" }))
+-- o.bind("SUPER + Y", "YouTube", { webapp = "https://youtube.com/" })
+hl.bind("SUPER + U", hl.dsp.window.float({ action = "toggle" }), {description = "Toggle window floating/tiling"})
+-- o.bind("SUPER + D", "Pop window out (float & pin)", "omarchy-hyprland-window-pop") -- No difference to the top one
 o.bind("SUPER + I", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 o.bind("SUPER + SHIFT + F", "Tiled full screen", "omarchy-hyprland-window-tiled-fullscreen-toggle")
-o.bind("SUPER + D", "Pop window out (float & pin)", "omarchy-hyprland-window-pop")
-o.bind("SUPER + SHIFT + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
-o.bind("SUPER + SHIFT + L", "Focus on right window", hl.dsp.focus({ direction = "r" }))
-o.bind("SUPER + SHIFT + K", "Focus on above window", hl.dsp.focus({ direction = "u" }))
-o.bind("SUPER + SHIFT + J", "Focus on below window", hl.dsp.focus({ direction = "d" }))
+hl.bind("SUPER + SHIFT + H", hl.dsp.focus({ direction = "l" }), {description = "Focus left window"})
+hl.bind("SUPER + SHIFT + L", hl.dsp.focus({ direction = "r" }), {description = "Focus right window"})
+hl.bind("SUPER + SHIFT + K", hl.dsp.focus({ direction = "u" }), {description = "Focus above window"})
+hl.bind("SUPER + SHIFT + J", hl.dsp.focus({ direction = "d" }), {description = "Focus below window"})
+hl.bind("SUPER + Q", hl.dsp.exec_cmd("omarchy-menu toggle background"), {description = "Background switcher"})
+hl.bind("SUPER + X", hl.dsp.exec_cmd("omarchy-menu toggle theme"), {description = "Theme menu"})
+-- hl.bind("SUPER + S", hl.dsp.exec_cmd("omarchy-menu toggle apps"), {description = "Apps menu"})
 
 -- already existed
 -- hl.bind("SHIFT + mouse:272", hl.dsp.window.drag(), { mouse = true, auto_consuming = true})
@@ -275,3 +292,8 @@ hl.bind("SHIFT + mouse_up", function() zoom(-0.3) end, {description = "Zoom Out"
 o.bind("SUPER + M", "Mute", "omarchy-audio-output-volume mute-toggle", { locked = true })
 -- Setting a moving wallpaper
 -- exec-once = mpvpaper -o "no-audio loop" eDP-1 ~/Wallpapers/DanDaDanedited.webm
+
+hl.env("GTK_IM_MODULE", "fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
+hl.env("XMODIFIERS", "@im=fcitx")
+-- hl.dsp.exec_cmd("fcitx5 -d")
