@@ -11,7 +11,7 @@ dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/boo
 -- omarchy_preinstalled_bindings = false
 
 -- Load Omarchy defaults.
-require("default.hypr.omarchy")
+-- require("default.hypr.omarchy")
 
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")
@@ -118,63 +118,65 @@ hl.workspace_rule({workspace = "10", monitor = "HDMI-A-1", default_name = "Edito
 -- end)
 
 -- hl.unbind("SUPER + RETURN") -- term
-hl.unbind("SUPER + SHIFT + RETURN")
-hl.unbind("SUPER + SHIFT + ALT + B") -- browser
-hl.unbind("SUPER + SHIFT + B")
-hl.unbind("SUPER + SHIFT + S") -- google maps
-hl.unbind("SUPER + SHIFT + F") -- file navigator
-hl.unbind("SUPER + ALT + SHIFT + F") -- file navigator
-hl.unbind("SUPER + SHIFT + N") -- editor
-hl.unbind("SUPER + SHIFT + P") -- google photos
-hl.unbind("SUPER + V") -- paste
-hl.unbind("SUPER + C") -- copy
-hl.unbind("SUPER + X") -- cut
-hl.unbind("SUPER + CTRL + V") -- clipboard (rebound later)
+-- hl.unbind("SUPER + SHIFT + RETURN")
+-- hl.unbind("SUPER + SHIFT + ALT + B") -- browser
+-- hl.unbind("SUPER + SHIFT + B")
+-- hl.unbind("SUPER + SHIFT + S") -- google maps
+-- hl.unbind("SUPER + SHIFT + F") -- file navigator
+-- hl.unbind("SUPER + ALT + SHIFT + F") -- file navigator
+-- hl.unbind("SUPER + SHIFT + N") -- editor
+-- hl.unbind("SUPER + SHIFT + P") -- google photos
+-- hl.unbind("SUPER + V") -- paste
+-- hl.unbind("SUPER + C") -- copy
+-- hl.unbind("SUPER + X") -- cut
+-- hl.unbind("SUPER + CTRL + V") -- clipboard (rebound later)
 -- hl.unbind("SUPER + W")
 -- hl.unbind("ALT + Tab")
-hl.unbind("SUPER + J") -- toggle split window
-hl.unbind("SUPER + K") -- keybinds
+-- hl.unbind("SUPER + J") -- toggle split window
+-- hl.unbind("SUPER + K") -- keybinds
 -- hl.unbind("SUPER + H") -- was nothing unset
-hl.unbind("SUPER + L") -- toggle workspace layout
+-- hl.unbind("SUPER + L") -- toggle workspace layout
 -- hl.unbind("SUPER + Y") -- does nothing
-hl.unbind("SUPER + SHIFT + Y") -- youtube
-hl.unbind("SUPER + ALT + RETURN") -- tmux
-hl.unbind("SUPER + CTRL + RETURN") -- herdr
-hl.unbind("SUPER + SHIFT + M") -- spotify
-hl.unbind("SUPER + SHIFT + ALT + M") -- cliamp
-hl.unbind("SUPER + SHIFT + D") -- docker
-hl.unbind("SUPER + SHIFT + G") -- signal
-hl.unbind("SUPER + SHIFT + O") -- launch of focus obsidian
-hl.unbind("SUPER + SHIFT + W") -- omawrite
-hl.unbind("SUPER + SHIFT + SLASH") -- 1password
-hl.unbind("SUPER + SHIFT + A") -- chatgpt
-hl.unbind("SUPER + SHIFT + ALT + A") -- grok
-hl.unbind("SUPER + SHIFT + C") -- webapp calendar (their own thing)
-hl.unbind("SUPER + SHIFT + E") -- email
-hl.unbind("SUPER + SHIFT + ALT + E") -- new email
-hl.unbind("SUPER + SHIFT + ALT + G") -- whatsapp
-hl.unbind( "SUPER + SHIFT + CTRL + G") -- google messages
-hl.unbind("SUPER + SHIFT + X") -- x 
-hl.unbind("SUPER + SHIFT + ALT + X") -- x new post
-hl.unbind("SUPER + mouse_down") -- scroll workspaces
-hl.unbind("SUPER + mouse_down")
-hl.unbind("SUPER + T") -- Toggle window floating tiling -> new is U
-hl.unbind("SUPER + ALT + Home")
-hl.unbind("SUPER + Home")
-hl.unbind("SUPER + CTRL + F")
-hl.unbind("SUPER + O")
-hl.unbind("SUPER + LEFT")
-hl.unbind("SUPER + RIGHT")
-hl.unbind("SUPER + UP")
-hl.unbind("SUPER + DOWN")
-hl.unbind("SUPER + CTRL + Z")
-hl.unbind("SUPER + CTRL + ALT + Z")
-hl.unbind("SUPER + CTRL + Q") -- calculator
-hl.unbind("XF86Calculator") -- calculator
-hl.unbind("SUPER + SHIFT + CTRL + SPACE") -- theme
-hl.unbind("SUPER + CTRL + SPACE") -- bg
-hl.unbind("SUPER + S") -- scratchpad
-hl.unbind("SUPER + ALT + SPACE") -- Apps menu
+-- hl.unbind("SUPER + SHIFT + Y") -- youtube
+-- hl.unbind("SUPER + ALT + RETURN") -- tmux
+-- hl.unbind("SUPER + CTRL + RETURN") -- herdr
+-- hl.unbind("SUPER + SHIFT + M") -- spotify
+-- hl.unbind("SUPER + SHIFT + ALT + M") -- cliamp
+-- hl.unbind("SUPER + SHIFT + D") -- docker
+-- hl.unbind("SUPER + SHIFT + G") -- signal
+-- hl.unbind("SUPER + SHIFT + O") -- launch of focus obsidian
+-- hl.unbind("SUPER + SHIFT + W") -- omawrite
+-- hl.unbind("SUPER + SHIFT + SLASH") -- 1password
+-- hl.unbind("SUPER + SHIFT + A") -- chatgpt
+-- hl.unbind("SUPER + SHIFT + ALT + A") -- grok
+-- hl.unbind("SUPER + SHIFT + C") -- webapp calendar (their own thing)
+-- hl.unbind("SUPER + SHIFT + E") -- email
+-- hl.unbind("SUPER + SHIFT + ALT + E") -- new email
+-- hl.unbind("SUPER + SHIFT + ALT + G") -- whatsapp
+-- hl.unbind( "SUPER + SHIFT + CTRL + G") -- google messages
+-- hl.unbind("SUPER + SHIFT + X") -- x 
+-- hl.unbind("SUPER + SHIFT + ALT + X") -- x new post
+-- hl.unbind("SUPER + mouse_down") -- scroll workspaces
+-- hl.unbind("SUPER + mouse_down")
+-- hl.unbind("SUPER + T") -- Toggle window floating tiling -> new is U
+-- hl.unbind("SUPER + ALT + Home")
+-- hl.unbind("SUPER + Home")
+-- hl.unbind("SUPER + CTRL + F")
+-- hl.unbind("SUPER + O")
+-- hl.unbind("SUPER + LEFT")
+-- hl.unbind("SUPER + RIGHT")
+-- hl.unbind("SUPER + UP")
+-- hl.unbind("SUPER + DOWN")
+-- hl.unbind("SUPER + CTRL + Z")
+-- hl.unbind("SUPER + CTRL + ALT + Z")
+-- hl.unbind("SUPER + CTRL + Q") -- calculator
+-- hl.unbind("XF86Calculator") -- calculator
+-- hl.unbind("SUPER + SHIFT + CTRL + SPACE") -- theme
+-- hl.unbind("SUPER + CTRL + SPACE") -- bg
+-- hl.unbind("SUPER + S") -- scratchpad
+-- hl.unbind("SUPER + ALT + SPACE") -- Apps menu
+-- hl.unbind("CTRL + ALT + TAB") -- , "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
+-- hl.unbind("CTRL + ALT + SHIFT + TAB") -- , "Focus on previous monitor", hl.dsp.focus({ monitor = "-1" }))
 
 -- Potential unbinds
 -- o.bind("SUPER + ESCAPE", "System menu", "omarchy-menu toggle system")
@@ -208,8 +210,8 @@ hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("omarchy-launch-webapp \"https://gr
 -- o.bind("SUPER + Y", "YouTube", { webapp = "https://youtube.com/" })
 hl.bind("SUPER + U", hl.dsp.window.float({ action = "toggle" }), {description = "Toggle window floating/tiling"})
 -- o.bind("SUPER + D", "Pop window out (float & pin)", "omarchy-hyprland-window-pop") -- No difference to the top one
-o.bind("SUPER + I", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
-o.bind("SUPER + SHIFT + F", "Tiled full screen", "omarchy-hyprland-window-tiled-fullscreen-toggle")
+hl.bind("SUPER + I", hl.dsp.exec_cmd("omarchy-hyprland-workspace-layout-toggle"), {description = "Toggle workspace layout"})
+hl.bind("SUPER + SHIFT + F", hl.dsp.exec_cmd("omarchy-hyprland-window-tiled-fullscreen-toggle"), {description = "Tiled full screen"})
 hl.bind("SUPER + SHIFT + H", hl.dsp.focus({ direction = "l" }), {description = "Focus left window"})
 hl.bind("SUPER + SHIFT + L", hl.dsp.focus({ direction = "r" }), {description = "Focus right window"})
 hl.bind("SUPER + SHIFT + K", hl.dsp.focus({ direction = "u" }), {description = "Focus above window"})
@@ -217,6 +219,48 @@ hl.bind("SUPER + SHIFT + J", hl.dsp.focus({ direction = "d" }), {description = "
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("omarchy-menu toggle background"), {description = "Background switcher"})
 hl.bind("SUPER + X", hl.dsp.exec_cmd("omarchy-menu toggle theme"), {description = "Theme menu"})
 -- hl.bind("SUPER + S", hl.dsp.exec_cmd("omarchy-menu toggle apps"), {description = "Apps menu"})
+
+hl.bind("CTRL + TAB", hl.dsp.focus({ monitor = "+1" }), {description = "Focus on next monitor"})
+hl.bind("CTRL + SHIFT + TAB", hl.dsp.focus({ monitor = "-1" }), {description = "Focus on previous monitor"})
+
+-- for workspace = 1, 5 do
+--     local key = "code:" .. tostring(workspace + 9)
+--     hl.bind("SUPER + " .. key, function ()
+--         hl.dsp.focus({ monitor = '-1'})
+--         o.workspaces.focus(workspace)
+--     end, {description = "Switch to workspace " .. workspace})
+--     hl.bind("SUPER + SHIFT + " .. key, function ()
+--         hl.dsp.focus({ monitor = '-1'})
+--         o.workspaces.move_window(workspace)
+--     end, {description = "Move window to workspace " .. workspace})
+--     hl.bind("SUPER + SHIFT + ALT + " .. key, function()
+--         hl.dsp.focus({ monitor = '-1'})
+--         o.workspaces.move_window(workspace, false)
+--     end, {description = "Move window silently to workspace " .. workspace})
+-- end
+
+-- for workspace = 6, 10 do
+--     local key = "code:" .. tostring(workspace + 9)
+--     hl.bind("SUPER + " .. key, function ()
+--         hl.dsp.focus({ monitor = '+1'})
+--         o.workspaces.focus(workspace)
+--     end, {description = "Switch to workspace " .. workspace})
+--     hl.bind("SUPER + SHIFT + " .. key, function ()
+--         hl.dsp.focus({ monitor = '+1'})
+--         o.workspaces.move_window(workspace)
+--     end, {description = "Move window to workspace " .. workspace})
+--     hl.bind("SUPER + SHIFT + ALT + " .. key, function()
+--         hl.dsp.focus({ monitor = '+1'})
+--         o.workspaces.move_window(workspace, false)
+--     end, {description = "Move window silently to workspace " .. workspace})
+-- end
+
+for workspace = 1, 10 do
+    local key = "code:" .. tostring(workspace + 9 )
+    hl.bind("SUPER + " .. key, hl.dsp.focus({workspace = workspace}), {description = "Switch to workspace " .. workspace})
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }), {description = "Move window to workspace " .. workspace})
+    -- hl.bind("SUPER + SHIFT + ALT + " .. key, hl.dsp.window.move({workspace = workspace, follow = false}), {description = "Move window silently to workspace " .. workspace})
+end
 
 -- already existed
 -- hl.bind("SHIFT + mouse:272", hl.dsp.window.drag(), { mouse = true, auto_consuming = true})
