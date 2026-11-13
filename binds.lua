@@ -9,17 +9,17 @@ hl.bind("ALT + Tab", function()
 end, {description = "Change Focus"})
 hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind("SUPER + SHIFT + Tab", hl.dsp.focus({ workspace = "e-1" }))
-o.bind("SUPER + code:20", "Expand window left", hl.dsp.window.resize({ x = -100, y = 0, relative = true }))
-o.bind("SUPER + code:21", "Shrink window left", hl.dsp.window.resize({ x = 100, y = 0, relative = true }))
-o.bind("SUPER + SHIFT + code:20", "Shrink window up", hl.dsp.window.resize({ x = 0, y = -100, relative = true }))
-o.bind("SUPER + SHIFT + code:21", "Expand window down", hl.dsp.window.resize({ x = 0, y = 100, relative = true }))
 hl.bind("SUPER + U", hl.dsp.window.float({ action = "toggle" }), {description = "Toggle window floating/tiling"})
-o.bind("SUPER + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind("SUPER + SHIFT + F", hl.dsp.exec_cmd("omarchy-hyprland-window-tiled-fullscreen-toggle"), {description = "Tiled full screen"})
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }), {description = "Full screen"})
 hl.bind("SUPER + SHIFT + H", hl.dsp.focus({ direction = "l" }), {description = "Focus left window"})
 hl.bind("SUPER + SHIFT + L", hl.dsp.focus({ direction = "r" }), {description = "Focus right window"})
 hl.bind("SUPER + SHIFT + K", hl.dsp.focus({ direction = "u" }), {description = "Focus above window"})
 hl.bind("SUPER + SHIFT + J", hl.dsp.focus({ direction = "d" }), {description = "Focus below window"})
+hl.bind("SUPER + code:20", hl.dsp.window.resize({ x = -100, y = 0, relative = true }), {description = "Expand window left"})
+hl.bind("SUPER + code:21", hl.dsp.window.resize({ x = 100, y = 0, relative = true }), {description = "Shrink window left"})
+hl.bind("SUPER + SHIFT + code:20", hl.dsp.window.resize({ x = 0, y = -100, relative = true }), {description = "Shrink window up"})
+hl.bind("SUPER + SHIFT + code:21", hl.dsp.window.resize({ x = 0, y = 100, relative = true }), {description = "Expand window down"})
 
 -- omarchy menus
 hl.bind("SUPER + Z", hl.dsp.exec_cmd("omarchy-menu-keybindings"), {description = "Show key bindings"})
@@ -28,45 +28,49 @@ hl.bind("SUPER + C", hl.dsp.exec_cmd("omarchy-shell shell toggle omarchy.clipboa
 hl.bind("SUPER + I", hl.dsp.exec_cmd("omarchy-hyprland-workspace-layout-toggle"), {description = "Toggle workspace layout"})
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("omarchy-menu toggle background"), {description = "Background switcher"})
 hl.bind("SUPER + X", hl.dsp.exec_cmd("omarchy-menu toggle theme"), {description = "Theme menu"})
--- hl.bind("SUPER + S", hl.dsp.exec_cmd("omarchy-menu toggle apps"), {description = "Apps menu"})
-o.bind_toggle("SUPER + SHIFT + SPACE", "Toggle top bar", "bar")
-o.bind("SUPER + BACKSPACE", "Toggle transparency on a window", "omarchy-hyprland-window-transparency-toggle")
+hl.bind("SUPER + SHIFT + SPACE", hl.dsp.exec_cmd("omarchy toggle bar"), {description = "Toggle top bar"})
+hl.bind("SUPER + BACKSPACE", hl.dsp.exec_cmd("omarchy-hyprland-window-transparency-toggle"), {desciption = "Toggle transparency on a window"})
 
 -- notifications
--- o.bind("SUPER + comma", "Dismiss, invoke, or focus last notification", { ipc = "notifications.act" })
--- o.bind("SUPER + SHIFT + comma", "Dismiss all notifications", { ipc = "notifications.dismissAll" })
--- o.bind("SUPER + CTRL + comma", "Control notifications with the keyboard", { ipc = "notifications.keyboard" })
--- o.bind("SUPER + ALT + comma", "Dismiss last notification", { ipc = "notifications.dismissOne" })
--- o.bind("SUPER + SHIFT + ALT + comma", "Open notification history", { ipc = "notifications.showHistory" })
--- o.bind_toggle("SUPER + CTRL + ALT + comma", "Toggle silencing notifications", "notification-silencing")
+o.bind("SUPER + comma", "Dismiss, invoke, or focus last notification", { ipc = "notifications.act" })
+o.bind("SUPER + SHIFT + comma", "Dismiss all notifications", { ipc = "notifications.dismissAll" })
+o.bind("SUPER + CTRL + comma", "Control notifications with the keyboard", { ipc = "notifications.keyboard" })
+o.bind("SUPER + ALT + comma", "Dismiss last notification", { ipc = "notifications.dismissOne" })
+o.bind("SUPER + PERIOD", "Open notification history", { ipc = "notifications.showHistory" })
+-- hl.bind_toggle("SUPER + CTRL + ALT + comma", hl.dsp.exec_cmd("notification-silencing"), {description = "Toggle silencing notifications"})
 
 -- Screencaps
-o.bind("PRINT", "Screenshot", "omarchy-capture-screenshot")
-o.bind("SUPER + CTRL + ALT + C", "Screenshot", "omarchy-capture-screenshot")
-o.bind("ALT + PRINT", "Screenrecording", "omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord")
-o.bind("SUPER + ALT + code:34", "Make webcam overlay smaller", "omarchy-capture-webcam-resize smaller")
-o.bind("SUPER + ALT + code:35", "Make webcam overlay larger", "omarchy-capture-webcam-resize larger")
-o.bind("SUPER + PRINT", "Color picker", "pkill hyprpicker || hyprpicker -a")
-o.bind("SUPER + CTRL + PRINT", "Extract text (OCR) from screenshot", "omarchy-capture-text")
+hl.bind("PRINT", hl.dsp.exec_cmd("omarchy-capture-screenshot"), {description = "Screenshot"})
+hl.bind("ALT + PRINT", hl.dsp.exec_cmd("omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord"), {description = "Screenrecording"})
+-- hl.bind("SUPER + ALT + code:34", hl.dsp.exec_cmd("omarchy-capture-webcam-resize smaller"), {description = "Make webcam overlay smaller"})
+-- hl.bind("SUPER + ALT + code:35", hl.dsp.exec_cmd("omarchy-capture-webcam-resize larger"), {description = "Make webcam overlay larger"})
+hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker -a"), {description = "Color picker"})
+hl.bind("SUPER + CTRL + PRINT", hl.dsp.exec_cmd("omarchy-capture-text"), {description = "Extract text (OCR) from screenshot"})
 
--- ?????
--- o.bind("SUPER + CTRL + PERIOD", "Transcode", "omarchy-transcode")
+-- hl.bind("SUPER + CTRL + PERIOD", hl.dsp.exec_cmd("omarchy-transcode"), {description = "Transcode"}) -- Transcode videos
 
 -- Reminders
-o.bind("SUPER + CTRL + R", "Set reminder", { menu = "reminder-set" })
-o.bind("SUPER + CTRL + ALT + R", "Show reminders", "omarchy-reminder show")
-o.bind("SUPER + SHIFT + CTRL + R", "Clear reminders", "omarchy-reminder clear")
+o.bind("SUPER + R", "Set reminder", { menu = "reminder-set" })
+hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("omarchy-reminder show"), {description = "Show reminders"})
+hl.bind("SUPER + CTRL + R", hl.dsp.exec_cmd("omarchy-reminder clear"), {description = "Clear reminders"})
 
 -- bar
 for panel = 1, 9 do
-  o.bind(
+  hl.bind(
     "SUPER + CTRL + code:" .. tostring(panel + 9),
-    "Bar panel " .. panel,
-    "omarchy-shell -q shell togglePanelAt right " .. panel
+    hl.dsp.exec_cmd("omarchy-shell -q shell togglePanelAt right " .. panel),
+    {description = "Bar panel " .. panel}
   )
 end
 
-o.bind("SUPER + CTRL + L", "Lock system", "omarchy-system-lock")
+for workspace = 1, 10 do
+    local key = "code:" .. tostring(workspace + 9 )
+    hl.bind("SUPER + " .. key, hl.dsp.focus({workspace = workspace}), {description = "Switch to workspace " .. workspace})
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }), {description = "Move window to workspace " .. workspace})
+    -- hl.bind("SUPER + SHIFT + ALT + " .. key, hl.dsp.window.move({workspace = workspace, follow = false}), {description = "Move window silently to workspace " .. workspace})
+end
+
+hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("omarchy-system-lock"), {description = "Lock system"})
 
 -- Apps
 hl.bind("SUPER + E", hl.dsp.exec_cmd("uwsm app -- nautilus --new-window"), {description = "File manager"})
@@ -77,7 +81,7 @@ hl.bind("SUPER + O", hl.dsp.exec_cmd("opera"), {description = "Opera"})
 hl.bind("SUPER + B", hl.dsp.exec_cmd("omarchy-launch-browser"), {description = "Browser"})
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("omarchy-launch-browser --private"), {descriptin = "Browser (private)"})
 hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd("opera --private"), {description = "Opera Private"})
-hl.bind("SUPER + R", hl.dsp.exec_cmd("obs"), {descrption = "OBS"})
+hl.bind("SUPER + S", hl.dsp.exec_cmd("obs"), {descrption = "OBS"})
 hl.bind("SUPER + A", hl.dsp.exec_cmd("omarchy-launch-webapp \"https://chatgpt.com\""), {description = "ChatGPT"})
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("omarchy-launch-webapp \"https://grok.com\""), {description = "Grok"})
 
@@ -148,10 +152,10 @@ end, {description = "Zoom In", auto_consuming = true})
 hl.bind("SUPER + SHIFT + V", function()
     zoom(-1)
 end, {description = "Zoom Out", auto_consuming = true})
-o.bind("SUPER + SHIFT + Z", "Reset zoom", function()
+hl.bind("SUPER + SHIFT + Z", function()
   hl.config({ cursor = { zoom_factor = 1 } })
-end)
+end, {descriptio = "Reset zoom"})
 hl.bind("SHIFT + mouse_down", function() zoom(0.3) end, {description = "Zoom In", auto_consuming = true})
 hl.bind("SHIFT + mouse_up", function() zoom(-0.3) end, {description = "Zoom Out", auto_consuming = true})
 
-o.bind("SUPER + M", "Mute", "omarchy-audio-output-volume mute-toggle", { locked = true })
+hl.bind("SUPER + M", hl.dsp.exec_cmd("omarchy-audio-output-volume mute-toggle"), {description = "Mute", locked = true })

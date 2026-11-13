@@ -11,7 +11,7 @@ omarchy_default_bindings = false
 -- omarchy_preinstalled_bindings = false
 
 -- Load Omarchy defaults.
--- require("default.hypr.omarchy")
+require("default.hypr.omarchy")
 
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")
@@ -112,10 +112,12 @@ require('monitors')
 
 -- Setting a moving wallpaper
 -- exec-once = mpvpaper -o "no-audio loop" eDP-1 ~/Wallpapers/DanDaDanedited.webm
--- hl.on("hyprland.start", function ()
---     hl.dsp.focus({workspace = "10"})
---     hl.exec_cmd('omarchy-launch-editor')
--- end)
+
+-- Startup
+hl.on("hyprland.start", function ()
+    hl.dsp.focus({workspace = 10})
+    hl.exec_cmd('omarchy-launch-editor')
+end)
 
 require('binds')
 
