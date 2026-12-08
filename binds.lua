@@ -20,8 +20,13 @@ hl.bind("SUPER + code:20", hl.dsp.window.resize({ x = -100, y = 0, relative = tr
 hl.bind("SUPER + code:21", hl.dsp.window.resize({ x = 100, y = 0, relative = true }), {description = "Shrink window left"})
 hl.bind("SUPER + SHIFT + code:20", hl.dsp.window.resize({ x = 0, y = -100, relative = true }), {description = "Shrink window up"})
 hl.bind("SUPER + SHIFT + code:21", hl.dsp.window.resize({ x = 0, y = 100, relative = true }), {description = "Expand window down"})
+hl.bind("SUPER + LEFT", hl.dsp.window.swap({ direction = "l" }), {description = "Focus left window"})
+hl.bind("SUPER + RIGHT", hl.dsp.window.swap({ direction = "r" }), {description = "Focus right window"})
+hl.bind("SUPER + UP", hl.dsp.window.swap({ direction = "u" }), {description = "Focus up window"})
+hl.bind("SUPER + DOWN", hl.dsp.window.swap({ direction = "d" }), {description = "Focus down window"})
 
 -- omarchy menus
+o.bind("SUPER + ESCAPE", "System menu", { menu = "system" })
 hl.bind("SUPER + Z", hl.dsp.exec_cmd("omarchy-menu-keybindings"), {description = "Show key bindings"})
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("omarchy menu"), {description = "Omarchy menu"})
 hl.bind("SUPER + C", hl.dsp.exec_cmd("omarchy-shell shell toggle omarchy.clipboard"), {description = "Clipboard manager"})
@@ -44,7 +49,7 @@ hl.bind("PRINT", hl.dsp.exec_cmd("omarchy-capture-screenshot"), {description = "
 hl.bind("ALT + PRINT", hl.dsp.exec_cmd("omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord"), {description = "Screenrecording"})
 -- hl.bind("SUPER + ALT + code:34", hl.dsp.exec_cmd("omarchy-capture-webcam-resize smaller"), {description = "Make webcam overlay smaller"})
 -- hl.bind("SUPER + ALT + code:35", hl.dsp.exec_cmd("omarchy-capture-webcam-resize larger"), {description = "Make webcam overlay larger"})
-hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker -a"), {description = "Color picker"})
+hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("hyprpicker -a -n -r"), {description = "Color picker"})
 hl.bind("SUPER + CTRL + PRINT", hl.dsp.exec_cmd("omarchy-capture-text"), {description = "Extract text (OCR) from screenshot"})
 
 -- hl.bind("SUPER + CTRL + PERIOD", hl.dsp.exec_cmd("omarchy-transcode"), {description = "Transcode"}) -- Transcode videos
@@ -70,6 +75,14 @@ for workspace = 1, 10 do
     -- hl.bind("SUPER + SHIFT + ALT + " .. key, hl.dsp.window.move({workspace = workspace, follow = false}), {description = "Move window silently to workspace " .. workspace})
 end
 
+-- Don't think its needed now that we disabled the default monitor setup
+-- for workspace = 16, 20 do
+--     local key = "code:" .. tostring(workspace + 9 - 10)
+--     hl.bind("SUPER + " .. key, hl.dsp.focus({workspace = workspace}), {description = "Switch to workspace " .. workspace})
+--     hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }), {description = "Move window to workspace " .. workspace})
+--     -- hl.bind("SUPER + SHIFT + ALT + " .. key, hl.dsp.window.move({workspace = workspace, follow = false}), {description = "Move window silently to workspace " .. workspace})
+-- end
+
 hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("omarchy-system-lock"), {description = "Lock system"})
 
 -- Apps
@@ -86,8 +99,8 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd("omarchy-launch-webapp \"https://chatgpt.co
 hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("omarchy-launch-webapp \"https://grok.com\""), {description = "Grok"})
 
 -- Mouse
-hl.bind("SHIFT + mouse:272", hl.dsp.window.drag(), { mouse = true, auto_consuming = true})
-hl.bind("SHIFT + mouse:273", hl.dsp.window.resize(), { mouse = true, auto_consuming = true})
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true, auto_consuming = true})
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true, auto_consuming = true})
 
 local cursor_step = 18
 

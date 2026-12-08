@@ -16,6 +16,9 @@ require("default.hypr.omarchy")
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")
 
+-- Disable weird workspace monitor bind
+omarchy_monitor_panel_settings = false
+
 hl.config(
     {
         general = {
@@ -31,9 +34,9 @@ hl.config(
         decoration = {
             -- Use round window corners
             rounding = 15,
-            active_opacity = 1.5,
-            inactive_opacity = 1.5,
-            fullscreen_opacity = 1.5,
+            active_opacity = 1,
+            inactive_opacity = 1,
+            fullscreen_opacity = 1,
             blur = {
                 enabled = true,
                 size = 5,
@@ -115,13 +118,13 @@ require('monitors')
 
 -- Startup
 hl.on("hyprland.start", function ()
-    hl.dsp.focus({workspace = 10})
+    hl.dsp.focus({workspace = 20})
     hl.exec_cmd('omarchy-launch-editor')
 end)
 
 require('binds')
 
-hl.env("GTK_IM_MODULE", "fcitx")
+-- hl.env("GTK_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
 hl.env("XMODIFIERS", "@im=fcitx")
 -- hl.dsp.exec_cmd("fcitx5 -d")
